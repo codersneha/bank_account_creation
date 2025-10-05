@@ -1,4 +1,5 @@
 package com.example.Bank_Account_Creation.model;
+import com.example.Bank_Account_Creation.config.FDConfig;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ public class FixedDepositAccount extends Account{
     private boolean matured;
     private final LocalDate creationDate;
     private final SavingsAccount linkedAccount;
+    //private final FDConfig fdConfig;
     //creation Date
 
     @Builder
@@ -25,6 +27,8 @@ public class FixedDepositAccount extends Account{
         this.creationDate = creationDate;
         this.matured=false;
         this.linkedAccount = linkedAccount;
+
+        //when FD would be creating debit from saving account
     }
 
     @Override
@@ -59,12 +63,15 @@ public class FixedDepositAccount extends Account{
         double interest = calculateInterest();
         double amt = getBalance()+interest;
         setBalance(amt);
+        //credit to linked account
+
     }
 
     private void maturedWithdraw(){
         double interest = calculateInterest();
         double amt = getBalance()+interest;
         setBalance(amt);
+        //credit to linked account
     }
 
     @Override

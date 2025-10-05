@@ -20,6 +20,8 @@ public class AccountServiceFactory {
     @Value("${bank.accounts.current.overdraft-limit}")
     private double currentOverdraftLimit;
 
+
+    //use FDCalcualtor instead
     private final FDConfig fdConfig;
     private static int id = 1;
 
