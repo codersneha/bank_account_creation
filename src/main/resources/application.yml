@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: Bank_Account_Creation
+bank:
+  accounts:
+    savings:
+      min_balance: 1000
+      interest-rate: 3.5
+    current:
+      overdraft-limit: 20000
+    fixed:
+      interest:
+        6: 4.0
+        12: 5.0
+        24: 6.0
+
